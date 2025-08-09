@@ -1,0 +1,28 @@
+<div class="product">
+  <img src="https://via.placeholder.com/200x150.png?text=Team+Jersey" alt="Team Jersey" />
+  <h3>Team Jersey</h3>
+  <p>Breathable fabric with vibrant colors and custom prints.</p>
+  <p><strong>Price:</strong> $25.00</p>
+
+  <label for="jersey-size">Select Size:</label>
+  <select id="jersey-size" name="jersey-size">
+    <option value="S">S</option>
+    <option value="M" selected>M</option>
+    <option value="L">L</option>
+    <option value="XL">XL</option>
+  </select>
+
+  <button onclick="orderJersey()" style="background-color:#00ff88; color:#000; padding:10px 20px; border-radius:20px; border:none; margin-top:10px; cursor:pointer;">
+    Buy Now
+  </button>
+</div>
+
+<script>
+  function orderJersey() {
+    const size = document.getElementById('jersey-size').value;
+    const email = 'youremail@example.com';
+    const subject = encodeURIComponent('Order Request - Team Jersey');
+    const body = encodeURIComponent(`Hi, I would like to order the Team Jersey in size ${size}.`);
+    window.location.href = `mailto:${email}?subject=${subject}&body=${body}`;
+  }
+</script>
